@@ -5,7 +5,7 @@
 
     SPDX-License-Identifier: LGPL-2.1-or-later
   ]]></copyright>
-    <interface name="zkde_screencast_unstable_v1" version="5">
+    <interface name="zkde_screencast_unstable_v1" version="6">
         <description summary="Protocol for managing PipeWire feeds of the different displays and windows">
             Warning! The protocol described in this file is a desktop environment
             implementation detail. Regular clients must not use this protocol.
@@ -74,9 +74,26 @@
             <arg name="scale" type="fixed" summary="Scaling factor of the display where it's to be displayed"/>
             <arg name="pointer" type="uint" summary="Requested pointer mode"/>
         </request>
+
+        <request name="stream_virtual_desktop" since="6">
+            <description summary="requests a feed from a virtual desktop">
+                Creates a screencast stream that captures the content of a specific
+                virtual desktop. The stream will include all windows assigned to
+                that desktop, plus windows marked as "show on all desktops".
+
+                Windows moving to/from the target desktop during recording will
+                dynamically appear/disappear from the stream.
+
+                If the target desktop is deleted during recording, the stream
+                will be closed with an appropriate error message.
+            </description>
+            <arg name="stream" type="new_id" interface="zkde_screencast_stream_unstable_v1"/>
+            <arg name="desktop_id" type="string" summary="virtual desktop UUID identifier"/>
+            <arg name="pointer" type="uint" summary="Requested pointer mode (hidden=1, embedded=2, metadata=4)"/>
+        </request>
     </interface>
 
-    <interface name="zkde_screencast_stream_unstable_v1" version="5">
+    <interface name="zkde_screencast_stream_unstable_v1" version="6">
         <request name="close" type="destructor">
             <description summary="Indicates we are done with the stream and the communication is over."/>
         </request>
