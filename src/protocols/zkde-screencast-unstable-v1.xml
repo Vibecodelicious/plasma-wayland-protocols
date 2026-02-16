@@ -89,7 +89,7 @@
             </description>
             <arg name="stream" type="new_id" interface="zkde_screencast_stream_unstable_v1"/>
             <arg name="desktop_id" type="string" summary="virtual desktop UUID identifier"/>
-            <arg name="pointer" type="uint" summary="Requested pointer mode (hidden=1, embedded=2, metadata=4)"/>
+            <arg name="pointer" type="uint" summary="Requested pointer mode"/>
         </request>
     </interface>
 
